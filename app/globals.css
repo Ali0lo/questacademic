@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── RPG Design Tokens ─────────────────────────────────────── */
+:root {
+  --bg-deep:       #020817;
+  --bg-surface:    #0f172a;
+  --bg-card:       #1e293b;
+  --bg-card-hover: #263248;
+
+  --border-dim:    rgba(148, 163, 184, 0.1);
+  --border-mid:    rgba(148, 163, 184, 0.2);
+  --border-bright: rgba(148, 163, 184, 0.4);
+
+  --amber:         #f59e0b;
+  --amber-glow:    rgba(245, 158, 11, 0.35);
+  --emerald:       #10b981;
+  --emerald-glow:  rgba(16, 185, 129, 0.35);
+  --crimson:       #ef4444;
+  --crimson-glow:  rgba(239, 68, 68, 0.35);
+
+  --font-display:  var(--font-cinzel), 'Georgia', serif;
+  --font-body:     var(--font-crimson), 'Georgia', serif;
+}
+
+/* ─── Base Styles ───────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(245,158,11,0.06) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23334155' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+p, li, span, .font-body {
+  font-family: var(--font-body);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ─── RPG Glow Utilities ────────────────────────────────────── */
+@layer utilities {
+  .glow-amber {
+    box-shadow: 0 0 20px var(--amber-glow), 0 0 60px rgba(245,158,11,0.1);
+  }
+  .glow-emerald {
+    box-shadow: 0 0 20px var(--emerald-glow), 0 0 60px rgba(16,185,129,0.1);
+  }
+  .glow-crimson {
+    box-shadow: 0 0 20px var(--crimson-glow), 0 0 60px rgba(239,68,68,0.1);
+  }
+  .text-glow-amber {
+    text-shadow: 0 0 20px var(--amber-glow);
+  }
+  .text-glow-emerald {
+    text-shadow: 0 0 20px var(--emerald-glow);
+  }
+  .border-glow-amber {
+    border-color: var(--amber);
+    box-shadow: 0 0 12px var(--amber-glow);
+  }
+  .card-rpg {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 0.75rem;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  }
+  .card-rpg:hover {
+    border-color: var(--border-mid);
+    transform: translateY(-2px);
+  }
+  .btn-rpg-primary {
+    font-family: var(--font-display);
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #0f172a;
+    border: none;
+    padding: 0.65rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.1s, filter 0.2s;
+  }
+  .btn-rpg-primary:hover {
+    box-shadow: 0 0 20px var(--amber-glow);
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+  .btn-rpg-primary:active { transform: translateY(0); }
+
+  .quest-connector {
+    width: 2px;
+    background: linear-gradient(to bottom, var(--border-mid), transparent);
+    margin: 0 auto;
+  }
+}
+
+/* ─── Keyframe Animations ───────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px var(--amber-glow); }
+  50%       { box-shadow: 0 0 30px var(--amber-glow), 0 0 60px rgba(245,158,11,0.2); }
+}
+@keyframes xp-fill {
+  from { width: 0%; }
+  to   { width: var(--xp-width); }
+}
+@keyframes level-up-burst {
+  0%   { transform: scale(1);    opacity: 1; }
+  50%  { transform: scale(1.4);  opacity: 0.8; }
+  100% { transform: scale(0.95); opacity: 1; }
+}
+@keyframes particle-float {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-60px) translateX(var(--dx)) scale(0); opacity: 0; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float       { animation: float 3s ease-in-out infinite; }
+.animate-pulse-glow  { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-level-burst { animation: level-up-burst 0.5s ease-out; }
+.animate-spin-slow   { animation: spin-slow 8s linear infinite; }
+.animate-fade-up     { animation: fade-up 0.4s ease-out both; }
+
+.shimmer-text {
+  background: linear-gradient(90deg, #f59e0b 0%, #fcd34d 40%, #f59e0b 60%, #d97706 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
